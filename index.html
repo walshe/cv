@@ -878,15 +878,15 @@ flowchart LR
     SRC["job boards\nHN · Remotive · RSS feeds"] --> ING["ingestion\nchange detection"]
     ING --> EXT["LLM extraction\nstructured output + validation"]
     EXT -.->|"Gemma 4 via OpenRouter"| OR(("OpenRouter"))
-    EXT --> EMB["local embeddings\nONNX"]
+    EXT --> EMB["local embeddings\nMiniLM · ONNX (not the LLM)"]
     EMB --> DB[("Postgres\n+ pgvector")]
     DB --> MCP["MCP server\nsearch · triage · status"]
-    MCP <-->|"streamable HTTP"| C(("Claude"))
+    MCP <-->|"tool calls: retrieval (RAG)"| C(("Claude"))
             </div>
             <div>
               Personal job-search service that collects remote contract postings from Hacker News "Who is hiring?", Remotive and RSS job boards, and lets Claude search and triage them through an MCP server.
               An LLM extraction step (Spring AI structured output via OpenRouter, with schema validation and retry) normalises each posting into engagement type, remote eligibility by country, day rate in USD and skills.
-              Postings are embedded locally with ONNX and searched with pgvector similarity combined with SQL filters.
+              It works as agentic RAG: Claude retrieves postings through MCP tools and grounds its answers and triage in them. Retrieval combines SQL filters with pgvector similarity over embeddings from a local all-MiniLM-L6-v2 model running under ONNX Runtime, kept separate from the LLM, so embedding costs nothing and sends no data off the machine.
               Extraction quality is guarded by an eval harness: a hand-labelled golden dataset of 43 real postings, per-field pass marks enforced as a test gate, and a cost column per model.
               Comparing 16 models with it picked Gemma 4 26B, as accurate as Claude Haiku at a third of the cost (about $0.34 per 1,000 postings), and caught data problems such as a job board labelling US-only roles as worldwide.
               Built spec-first with OpenSpec, and tested with JUnit, AssertJ and Testcontainers against real Postgres.
