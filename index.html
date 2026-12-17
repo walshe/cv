@@ -869,6 +869,33 @@
 
         <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
           <div class="resume-content">
+            <h3 class="mb-0">JobHuntr - AI Job Search over MCP (Java 21 / Spring Boot 4 / Spring AI / pgvector)</h3>
+            <div class="subheading mb-3"><a href="https://github.com/walshe/JobHuntr">https://github.com/walshe/JobHuntr</a></div>
+            <p style="margin-bottom:0.25rem;font-size:0.85rem;color:#6c757d;"><strong>Pipeline</strong>: job boards are fetched in the background, an LLM turns each posting into structured facts, and Claude searches and triages the results through MCP tools.</p>
+            <div class="mermaid" style="max-width:100%;overflow-x:auto;margin:1rem 0;">
+%%{init: {"theme": "default", "themeVariables": {"primaryColor": "#dbeafe", "primaryTextColor": "#1e3a5f", "primaryBorderColor": "#3b82f6", "lineColor": "#64748b", "edgeLabelBackground": "#f8fafc", "fontFamily": "system-ui, sans-serif"} }}%%
+flowchart LR
+    SRC["job boards\nHN · Remotive · RSS feeds"] --> ING["ingestion\nchange detection"]
+    ING --> EXT["LLM extraction\nstructured output + validation"]
+    EXT -.->|"Gemma 4 via OpenRouter"| OR(("OpenRouter"))
+    EXT --> EMB["local embeddings\nONNX"]
+    EMB --> DB[("Postgres\n+ pgvector")]
+    DB --> MCP["MCP server\nsearch · triage · status"]
+    MCP <-->|"streamable HTTP"| C(("Claude"))
+            </div>
+            <div>
+              Personal job-search service that collects remote contract postings from Hacker News "Who is hiring?", Remotive and RSS job boards, and lets Claude search and triage them through an MCP server.
+              An LLM extraction step (Spring AI structured output via OpenRouter, with schema validation and retry) normalises each posting into engagement type, remote eligibility by country, day rate in USD and skills.
+              Postings are embedded locally with ONNX and searched with pgvector similarity combined with SQL filters.
+              Extraction quality is guarded by an eval harness: a hand-labelled golden dataset of 43 real postings, per-field pass marks enforced as a test gate, and a cost column per model.
+              Comparing 16 models with it picked Gemma 4 26B, as accurate as Claude Haiku at a third of the cost (about $0.34 per 1,000 postings), and caught data problems such as a job board labelling US-only roles as worldwide.
+              Built spec-first with OpenSpec, and tested with JUnit, AssertJ and Testcontainers against real Postgres.
+            </div>
+          </div>
+        </div>
+
+        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
+          <div class="resume-content">
             <h3 class="mb-0">Bitcoin Bites - Offline Bitcoin Facts App (Kotlin Multiplatform / Jetpack Compose)</h3>
             <div class="subheading mb-3"><a href="./bitcoin-bites/bitcoin-bites-v1.0.0.apk">Download APK (Android)</a></div>
             <div class="d-flex flex-wrap mb-4" style="gap: 1rem;">
