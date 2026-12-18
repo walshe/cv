@@ -896,36 +896,8 @@ flowchart LR
 
         <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
           <div class="resume-content">
-            <h3 class="mb-0">Bitcoin Bites - Offline Bitcoin Facts App (Kotlin Multiplatform / Jetpack Compose)</h3>
-            <div class="subheading mb-3"><a href="./bitcoin-bites/bitcoin-bites-v1.0.0.apk">Download APK (Android)</a></div>
-            <div class="d-flex flex-wrap mb-4" style="gap: 1rem;">
-              <img src="./img/bitcoin-bites/bitcoin-bites.png" class="img-fluid" style="width: 260px;" alt="Bitcoin Bites home screen screenshot">
-              <img src="./img/bitcoin-bites/bitcoin-bites2.png" class="img-fluid" style="width: 260px;" alt="Bitcoin Bites fact detail screenshot">
-              <img src="./img/bitcoin-bites/bitcoin-bites3.png" class="img-fluid" style="width: 260px;" alt="Bitcoin Bites all facts list screenshot">
-            </div>
-            <div>A no-server, offline-first Bitcoin facts/trivia app for Android, built with Kotlin Multiplatform and Jetpack Compose. Every fact is sourced from real Bitcoin books and compiled from Markdown into a bundled JSON index at build time via a custom Gradle task, so the app makes zero network calls and needs no backend. Features guided and random fact sequences, favorites, daily streaks, and native share. Ships a signed release APK built and published automatically by a GitHub Actions workflow on every version tag.</div>
-          </div>
-        </div>
-
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0">Quantum Sage - AI-Assisted Trading Signal Engine (Node.js / TypeScript / LangGraph / Vitest / Docker)</h3>
-            <div class="subheading mb-3"><a href="https://github.com/walshe/quantum-sage">https://github.com/walshe/quantum-sage</a></div>
-            <img src="./img/quantum-sage/trident.png" class="img-fluid" alt="Quantum Sage Trident strategy screenshot"><br/><br/>
-            <div>
-              Trading signal engine that turns an analyst's discretionary market notes into structured, tradeable signals.
-              Its first strategy, Trident, is an intraday mean-reversion system for S&amp;P 500 instruments (ES futures, CFDs or options), with AI-powered setup import from screenshots and a live engine status/action log UI.
-              Built as a Node.js/TypeScript pipeline on LangChain/LangGraph (OpenAI + Anthropic SDKs), with an Express/WebSocket web UI and cTrader broker integration.
-              Tested with Vitest unit tests (v8 coverage), Playwright acceptance tests and promptfoo LLM eval regression tests, with safety guardrails throughout.
-              Observability via OpenTelemetry and Prometheus metrics with provisioned Grafana dashboards and alerting; shipped as Docker images built and published via GitHub Actions CI.
-            </div>
-          </div>
-        </div>
-
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
             <h3 class="mb-0">Monty - AI Crypto/Trading Signals Assistant (Next.js / Supabase / LangGraph.js)</h3>
-            <div class="subheading mb-3"><a href="https://github.com/walshe/monty">https://github.com/walshe/monty</a></div>
+            <div class="subheading mb-3">Private repository &mdash; available on request</div>
             <img src="./img/monty/monty.png" class="img-fluid" alt="Monty chat assistant screenshot"><br/><br/>
             <img src="./img/monty/monty2.png" class="img-fluid" alt="Monty chat assistant screenshot"><br/><br/>
             <p style="margin-bottom:0.25rem;font-size:0.85rem;color:#6c757d;"><strong>LangGraph orchestration pipeline</strong> — each question flows through a guardrail node, a router, parallel signal/sentiment branches, and a compose node that synthesises the final answer.</p>
@@ -950,21 +922,40 @@ flowchart LR
     CO --> A["answer + followUps"]
     CO -.->|"DeepSeek via OpenRouter"| OR4(("OpenRouter"))
             </div>
+            <img src="./img/monty/monty4.png" class="img-fluid" alt="Monty chat assistant screenshot"><br/><br/>
             <div>
-              ChatGPT-style AI-powered chat application that delivers crypto/trading signals. 
-              A LangGraph.js pipeline running in a Supabase Edge Function orchestrates real-time X sentiment search (Grok via OpenRouter), a Java trading-signals microservice, and multi-model LLM synthesis (AWS Bedrock + OpenRouter). 
-              Results are streamed with a live step-trace UI. Backed by Supabase Postgres (RLS), Discord OAuth, and Realtime.
+              ChatGPT-style assistant for crypto and tokenised-stock traders. Monty combines trend signals from Columbo, my Java signals service, with live X sentiment, and streams each step of its reasoning as it works. It also has a charting workspace and a weekly market briefing.
+              <ul>
+                <li><strong>Orchestration:</strong> a LangGraph.js pipeline in a Supabase Edge Function. A prompt-injection guardrail runs first, then a single routing call decides which tools a question needs. Signal and sentiment lookups run concurrently and rejoin for the final answer. All models go through OpenRouter (Grok for X search, DeepSeek for synthesis), which cut answer cost by about 97%.</li>
+                <li><strong>Charts:</strong> Vela (LuxAlgo) charts with history from Columbo and a live forming candle. Each asset's live feed is picked from its exchange, e.g. MEXC's protobuf WebSocket, with a hand-written decoder, shared channels, auto-reconnect and throttled redraws. Chart state and drawings sync live across tabs and browsers via Supabase Realtime.</li>
+                <li><strong>Platform:</strong> Supabase Postgres with row-level security, Discord OAuth, Realtime step traces, and spec-driven development with OpenSpec.</li>
+              </ul>
             </div>
           </div>
         </div>
 
         <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
           <div class="resume-content">
-            <h3 class="mb-0">Retrieval-Augmented Generation System (Spring Boot / pgvector)</h3>
+            <h3 class="mb-0">Quantum Sage - AI-Assisted Trading Signal Engine (Node.js / TypeScript / LangGraph / Vitest / Docker)</h3>
+            <div class="subheading mb-3"><a href="https://github.com/walshe/quantum-sage">https://github.com/walshe/quantum-sage</a></div>
+            <img src="./img/quantum-sage/trident.png" class="img-fluid" alt="Quantum Sage Trident strategy screenshot"><br/><br/>
+            <div>
+              Trading signal engine that turns an analyst's discretionary market notes into structured, tradeable signals.
+              Its first strategy, Trident, is an intraday mean-reversion system for S&amp;P 500 instruments (ES futures, CFDs or options), with AI-powered setup import from screenshots and a live engine status/action log UI.
+              Built as a Node.js/TypeScript pipeline on LangChain/LangGraph (OpenAI + Anthropic SDKs), with an Express/WebSocket web UI and cTrader broker integration.
+              Tested with Vitest unit tests (v8 coverage), Playwright acceptance tests and promptfoo LLM eval regression tests, with safety guardrails throughout.
+              Observability via OpenTelemetry and Prometheus metrics with provisioned Grafana dashboards and alerting; shipped as Docker images built and published via GitHub Actions CI.
+            </div>
+          </div>
+        </div>
+
+        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
+          <div class="resume-content">
+            <h3 class="mb-0">Retrieval-Augmented Generation System &mdash; Proof of Concept (Spring Boot / pgvector)</h3>
             <div class="subheading mb-3"><a href="https://github.com/walshe/ai-market-intelligence-platform">https://github.com/walshe/ai-market-intelligence-platform</a></div>
             
             <div>
-              Production-style RAG system built with Spring Boot and pgvector. 
+              RAG system built with Spring Boot and pgvector, designed with production concerns in mind. 
               Full pipeline: document ingestion, semantic chunking, vector embeddings, similarity search, and LLM-based analysis. 
               Includes cost governance, correlation tracing, and prompt governance architecture.
             </div>
@@ -974,7 +965,7 @@ flowchart LR
 
         <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
           <div class="resume-content">
-            <h3 class="mb-0">pay.sh HTTP 402 Payment Gateway POC (Node.js / Solana / Testcontainers)</h3>
+            <h3 class="mb-0">pay.sh HTTP 402 Payment Gateway &mdash; Proof of Concept (Node.js / Solana / Testcontainers)</h3>
             <div class="subheading mb-3"><a href="https://github.com/walshe/pay-sh-agent-poc">https://github.com/walshe/pay-sh-agent-poc</a></div>
             <div>
               Proof-of-concept for USDC micropayments on Solana using the pay.sh gateway and HTTP 402 / MPP standard. 
@@ -986,11 +977,14 @@ flowchart LR
 
         <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
           <div class="resume-content">
-            <h3 class="mb-0">NFT - Crypto Kitties ERC-721 Clone</h3>
-            <div class="subheading mb-3"><a href="https://github.com/walshe/eth-crypto-kitties">https://github.com/walshe/eth-crypto-kitties</a></div>
-            <img src="./img/eth-crypto-kitties/factory.png" class="img-fluid" style="width: 573px;" alt="Responsive image"><br/><br/>
-            <img src="./img/eth-crypto-kitties/catalogue.png" class="img-fluid" style="width: 599px;" alt="Responsive image"><br/><br/>
-            <div>Crypto Kitties clone that demonstrates NFT marketplace </div>
+            <h3 class="mb-0">Bitcoin Bites - Offline Bitcoin Facts App (Kotlin Multiplatform / Jetpack Compose)</h3>
+            <div class="subheading mb-3"><a href="./bitcoin-bites/bitcoin-bites-v1.0.0.apk">Download APK (Android)</a></div>
+            <div class="d-flex flex-wrap mb-4" style="gap: 1rem;">
+              <img src="./img/bitcoin-bites/bitcoin-bites.png" class="img-fluid" style="width: 260px;" alt="Bitcoin Bites home screen screenshot">
+              <img src="./img/bitcoin-bites/bitcoin-bites2.png" class="img-fluid" style="width: 260px;" alt="Bitcoin Bites fact detail screenshot">
+              <img src="./img/bitcoin-bites/bitcoin-bites3.png" class="img-fluid" style="width: 260px;" alt="Bitcoin Bites all facts list screenshot">
+            </div>
+            <div>A no-server, offline-first Bitcoin facts/trivia app for Android, built with Kotlin Multiplatform and Jetpack Compose. Every fact is sourced from real Bitcoin books and compiled from Markdown into a bundled JSON index at build time via a custom Gradle task, so the app makes zero network calls and needs no backend. Features guided and random fact sequences, favorites, daily streaks, and native share. Ships a signed release APK built and published automatically by a GitHub Actions workflow on every version tag.</div>
           </div>
         </div>
 
@@ -1009,6 +1003,16 @@ flowchart LR
             <div class="subheading mb-3"><a href="https://github.com/walshe/ethereum-game">https://github.com/walshe/ethereum-game</a></div>
             <img src="./img/ethereum-game/game.png" class="img-fluid" alt="Responsive image"><br/><br/>
             <div>Simple game based on Phaser game framework that interacts with a Solidity smart contract </div>
+          </div>
+        </div>
+
+        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
+          <div class="resume-content">
+            <h3 class="mb-0">NFT - Crypto Kitties ERC-721 Clone</h3>
+            <div class="subheading mb-3"><a href="https://github.com/walshe/eth-crypto-kitties">https://github.com/walshe/eth-crypto-kitties</a></div>
+            <img src="./img/eth-crypto-kitties/factory.png" class="img-fluid" style="width: 573px;" alt="Responsive image"><br/><br/>
+            <img src="./img/eth-crypto-kitties/catalogue.png" class="img-fluid" style="width: 599px;" alt="Responsive image"><br/><br/>
+            <div>Crypto Kitties clone that demonstrates NFT marketplace </div>
           </div>
         </div>
 
